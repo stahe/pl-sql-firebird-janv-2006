@@ -1,0 +1,1124 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Wprowadzenie do języka SQL z wykorzystaniem systemu zarządzania bazami danych Firebird">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/pl-sql-firebird-janv-2006/zarzadzanie-rownoczesnym-dostepem-do-danych.html">
+      
+      
+        <link rel="prev" href="poglebienie-wiedzy-na-temat-jezyka-sql.html">
+      
+      
+        <link rel="next" href="instalacja-i-uzycie-sterownika-odbc-dla-firebird.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>7. Zarządzanie równoczesnym dostępem do danych - Wprowadzenie do języka SQL z wykorzystaniem systemu zarządzania bazami danych Firebird</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Wprowadzenie do języka SQL z wykorzystaniem systemu zarządzania bazami danych Firebird";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#7-zarzadzanie-rownoczesnym-dostepem-do-danych" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Wprowadzenie do języka SQL z wykorzystaniem systemu zarządzania bazami danych Firebird" class="md-header__button md-logo" aria-label="Wprowadzenie do języka SQL z wykorzystaniem systemu zarządzania bazami danych Firebird" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Wprowadzenie do języka SQL z wykorzystaniem systemu zarządzania bazami danych Firebird
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7. Zarządzanie równoczesnym dostępem do danych
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/pl-sql-firebird-janv-2006" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Wprowadzenie do języka SQL z wykorzystaniem systemu zarządzania bazami danych Firebird" class="md-nav__button md-logo" aria-label="Wprowadzenie do języka SQL z wykorzystaniem systemu zarządzania bazami danych Firebird" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Wprowadzenie do języka SQL z wykorzystaniem systemu zarządzania bazami danych Firebird
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/pl-sql-firebird-janv-2006" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Witamy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Wprowadzenie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="samouczek-firebird.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Samouczek Firebird
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie-do-jezyka-sql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Wprowadzenie do języka SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wyrazenia-w-jezyku-sql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Wyrażenia w języku SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="relacje-miedzy-tabelami.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Relacje między tabelami
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="poglebienie-wiedzy-na-temat-jezyka-sql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Pogłębienie wiedzy na temat języka SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Zarządzanie równoczesnym dostępem do danych
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="zarzadzanie-rownoczesnym-dostepem-do-danych.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Zarządzanie równoczesnym dostępem do danych
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#71-tworzenie-uzytkownikow-firebird" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Tworzenie użytkowników Firebird
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#72-przyznawanie-uprawnien-dostepu-uzytkownikom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Przyznawanie uprawnień dostępu użytkownikom
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73-transakcje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Transakcje
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.3. Transakcje">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#731-poziomy-izolacji" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3.1. Poziomy izolacji
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#732-tryb-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3.2. Tryb snapshot
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.3.2. Tryb snapshot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#7321-zasada-spojnego-odczytu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3.2.1. Zasada spójnego odczytu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7322-jednoczesna-modyfikacja-tego-samego-obiektu-bazy-danych-przez-dwie-transakcje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3.2.2. Jednoczesna modyfikacja tego samego obiektu bazy danych przez dwie transakcje
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7323-tryb-repeatable-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3.2.3. Tryb Repeatable Read
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#733-tryb-committed-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3.3. Tryb Committed Read
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="instalacja-i-uzycie-sterownika-odbc-dla-firebird.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Instalacja i użycie sterownika ODBC dla [Firebird]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="7-zarzadzanie-rownoczesnym-dostepem-do-danych">7. <span style="color: #365f91">Zarządzanie równoczesnym dostępem do danych</span></h1>
+<p>Do tej pory korzystaliśmy z tabel, których byliśmy jedynymi użytkownikami. W praktyce, na komputerze obsługującym wielu użytkowników, dane są najczęściej współdzielone między różnymi użytkownikami. Powstaje zatem pytanie: kto może korzystać z danej tabeli i w jaki sposób (przeglądanie, wstawianie, usuwanie, dodawanie, ...)?</p>
+<h2 id="71-tworzenie-uzytkownikow-firebird">7.1. <span style="color: #4f81bd">Tworzenie użytkowników Firebird</span></h2>
+<p>Podczas pracy z programem IB-Expert zalogowaliśmy się jako użytkownik SYSDBA. Informację tę można znaleźć we właściwościach otwartego połączenia o nazwie SGBD:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015C0000019296125B1C.png" width="279" height="322" style="display:inline-block; margin:4px;width:7.37cm;height:8.511cm;" class="odt-zoomable" data-zoom-src="images/100000000000015C0000019296125B1C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E9000000A7423AE975.png" width="186" height="133" style="display:inline-block; margin:4px;width:4.93cm;height:3.53cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E9000000A7423AE975.png" /></td></tr></table>
+
+<p>Po prawej stronie widać, że zalogowanym użytkownikiem jest [SYSDBA]. Nie widać jednak jego hasła [masterkey]. [SYSDBA] jest specjalnym użytkownikiem systemu Firebird: posiada pełne uprawnienia do wszystkich obiektów zarządzanych przez SGBD. Można tworzyć nowych użytkowników za pomocą IBExpert, korzystając z opcji [Tools / User Manager] lub następującej ikony:</p>
+<p><img src="images/100000000000008A0000005D9B410705.png" width="110" height="74" style="width:2.919cm;height:1.97cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000008A0000005D9B410705.png" /></p>
+<p>Pojawi się okno zarządzania użytkownikami:</p>
+<p><img src="images/1000000000000207000000E8DB4E2E45.png" width="415" height="186" style="width:10.991cm;height:4.911cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000207000000E8DB4E2E45.png" /></p>
+<p>Przycisk [Add] umożliwia tworzenie nowych użytkowników:</p>
+<p><img src="images/10000000000000B700000085F8583085.png" width="146" height="107" style="width:3.87cm;height:2.82cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000B700000085F8583085.png" /></p>
+<p>Utwórzmy zatem następujących użytkowników:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>nazwa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>hasło</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">ADMIN1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">admin1</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">ADMIN2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">admin2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">SELECT1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">select1</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">SELECT2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">select2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">UPDATE1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">aktualizacja1</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">UPDATE2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">update2</div></td></tr></table>
+
+<h2 id="72-przyznawanie-uprawnien-dostepu-uzytkownikom">7.2. <span style="color: #4f81bd">Przyznawanie uprawnień dostępu użytkownikom</span></h2>
+<p>Baza danych należy do osoby, która ją utworzyła. Bazy danych, które utworzyliśmy do tej pory, należały do użytkownika [SYSDBA]. Aby zilustrować pojęcie uprawnień, utwórzmy (Database / Create Database) nową bazę danych pod identyfikatorem [ADMIN1, admin1]:</p>
+<p><img src="images/10000000000001F500000145D25B9213.png" width="401" height="260" style="width:10.599cm;height:6.879cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F500000145D25B9213.png" /></p>
+<p>i zapiszmy ją pod aliasem DBACCES (ADMIN1). Korzystanie z aliasów pozwala na nawiązywanie połączeń z tą samą bazą danych przy użyciu różnych identyfikatorów, co ułatwia ich identyfikację w eksploratorze baz danych IBExpert:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001E5000000E133233BDB.png" width="388" height="180" style="display:inline-block; margin:4px;width:10.269cm;height:4.761cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E5000000E133233BDB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000D5000000F56D3B7495.png" width="170" height="196" style="display:inline-block; margin:4px;width:4.51cm;height:5.189cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D5000000F56D3B7495.png" /></td></tr></table>
+
+<p>Teraz utwórzmy dwie następujące tabele: TA i TB:</p>
+<p><strong>Tabela TA</strong></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000116000000341E315274.png" width="222" height="42" style="display:inline-block; margin:4px;width:5.881cm;height:1.101cm;" class="odt-zoomable" data-zoom-src="images/1000000000000116000000341E315274.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000057000000463EF052AB.png" width="70" height="56" style="display:inline-block; margin:4px;width:1.84cm;height:1.48cm;" class="odt-zoomable" data-zoom-src="images/1000000000000057000000463EF052AB.png" /></td></tr></table>
+
+<p><strong>Tabela TB</strong></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001170000003589A1C09D.png" width="223" height="42" style="display:inline-block; margin:4px;width:5.911cm;height:1.12cm;" class="odt-zoomable" data-zoom-src="images/10000000000001170000003589A1C09D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000006100000047EE0118EB.png" width="77" height="57" style="display:inline-block; margin:4px;width:2.05cm;height:1.499cm;" class="odt-zoomable" data-zoom-src="images/100000000000006100000047EE0118EB.png" /></td></tr></table>
+
+<p>Tabele te nie są ze sobą powiązane.</p>
+<p>Za pomocą programu IB-Expert utworzymy drugie połączenie z bazą danych [DBACCES], tym razem pod nazwą [ADMIN2 / admin2]. W tym celu wykorzystamy opcję [Database / Register Database]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000130000000D5CA65170A.png" width="243" height="170" style="display:inline-block; margin:4px;width:6.429cm;height:4.51cm;" class="odt-zoomable" data-zoom-src="images/1000000000000130000000D5CA65170A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000D100000105AF51EAFC.png" width="167" height="209" style="display:inline-block; margin:4px;width:4.42cm;height:5.519cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D100000105AF51EAFC.png" /></td></tr></table>
+
+<p>Przejdźmy do pliku DBACCES (ADMIN2) i otwórzmy edytor SQL (Shift + F12):</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000028D000000C7A41D8116.png" width="327" height="100" style="display:inline-block; margin:4px;width:8.64cm;height:2.633cm;" class="odt-zoomable" data-zoom-src="images/100000000000028D000000C7A41D8116.png" /></td></tr></table>
+
+<p>Będziemy mieli okazję korzystać z różnych połączeń w tej samej bazie danych [DBACCES]. Dla każdego z nich będziemy mieli edytor SQL. W [1] edytor SQL wskazuje alias podłączonej bazy danych. Skorzystaj z tej informacji, aby dowiedzieć się, w którym edytorze SQL się znajdujesz. Będzie to miało znaczenie, ponieważ będziemy tworzyć połączenia, które nie będą miały takich samych uprawnień dostępu do obiektów bazy danych.</p>
+<p>Wyświetlmy zawartość tabeli TA:</p>
+<p><img src="images/10000000000000E700000069D967D2BE.png" width="185" height="84" style="width:4.89cm;height:2.221cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000E700000069D967D2BE.png" /></p>
+<p>Otrzymujemy następujący komunikat o błędzie:</p>
+<p><img src="images/100000000000017A0000008A0E627BB5.png" width="302" height="110" style="width:7.999cm;height:2.919cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017A0000008A0E627BB5.png" /></p>
+<p>Co to oznacza? Baza danych [DBACCESS] została utworzona przez użytkownika [ADMIN1] i w związku z tym jest jego własnością. Tylko on ma dostęp do różnych obiektów tej bazy. Może on przyznawać uprawnienia dostępu innym użytkownikom za pomocą polecenia SQL GRANT. Polecenie to ma różne składnie. Jedna z nich wygląda następująco:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>syntaxe
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>GRANT </b><i>uprawnienie1, uprawnienie2, ...</i>| <b>ALL PRIVILEGES</b></div><div style="margin:0 0 0.5em 0"><b>ON </b><i>table/vue</i></div><div style="margin:0 0 0.5em 0"><b>TO </b><i>użytkownik1, użytkownik2, ...</i>| <b>PUBLIC</b></div><div style="margin:0 0 0.5em 0"><b>[ WITH GRANT OPTION ]</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>action
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">przyznaje uprawnienia dostępu <i>privilègei </i>lub wszystkie uprawnienia (<b>ALL PRIVILEGES</b>) na <i>table </i>lub <i>vue </i>dla użytkowników <i>utilisateuri </i>lub dla wszystkich użytkowników ( <b>PUBLIC </b>). Klauzula <b>WITH GRANT OPTION </b>umożliwia użytkownikom, którzy otrzymali uprawnienia, przekazywanie ich z kolei innym użytkownikom.</div></td></tr></table>
+
+<p>Wśród uprawnień <em>privilègei</em>, które można przyznać, znajdują się następujące:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>DELETE
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">uprawnienie do korzystania z polecenia DELETE w odniesieniu do tabeli lub widoku.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>INSERT
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">uprawnienie do korzystania z polecenia INSERT na tabeli lub widoku</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">SELECT</span>
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">uprawnienie do używania polecenia SELECT na tabeli lub widoku</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">UPDATE</span>
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">uprawnienie do używania polecenia UPDATE na tabeli lub widoku. Uprawnienie to można ograniczyć do określonych kolumn za pomocą następującej składni: GRANT update <b>(col1, col2, ...) ON tabela/widok TO użytkownik1, użytkownik2, ...| PUBLIC [ WITH GRANT OPTION ]</b></div></td></tr></table>
+
+<p>Przyznajmy użytkownikowi [ADMIN2] uprawnienie SELECT do tabeli TA. Tylko właściciel tabeli może przyznać to uprawnienie, c.a.d. W tym przypadku jest to [ADMIN1]. Przejdźmy do połączenia DBACCES (ADMIN1) i otwórzmy nowy edytor SQL (Shift+F12):</p>
+<p><img src="images/10000000000000EB00000065E195ADF8.png" width="188" height="81" style="width:4.971cm;height:2.14cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000EB00000065E195ADF8.png" /></p>
+<p>Następnie będziemy przechodzić między edytorami SQL. Aby się w tym wszystkim odnaleźć, można skorzystać z opcji [Windows] w menu:</p>
+<p><img src="images/10000000000001240000010D5AB6B6A2.png" width="234" height="215" style="width:6.181cm;height:5.69cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001240000010D5AB6B6A2.png" /></p>
+<p>Powyżej widoczne są dwa edytory SQL, z których każdy jest przypisany do konkretnego użytkownika. Wróćmy do edytora SQL (ADMIN1) i wydajmy następujące polecenie:</p>
+<p><img src="images/100000000000014E0000006B06009F91.png" width="267" height="85" style="width:7.07cm;height:2.26cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000014E0000006B06009F91.png" /></p>
+<p>Następnie zatwierdźmy je za pomocą COMMIT:</p>
+<p><img src="images/10000000000000ED0000006BF244E376.png" width="190" height="85" style="width:5.02cm;height:2.26cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000ED0000006BF244E376.png" /></p>
+<p>Po wykonaniu tych czynności przejdźmy do edytora użytkownika ADMIN2, aby ponownie wykonać polecenie SELECT, które zakończyło się niepowodzeniem:</p>
+<p><img src="images/10000000000000E700000069D967D2BE.png" width="185" height="84" style="width:4.89cm;height:2.221cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000E700000069D967D2BE.png" /></p>
+<p>Pojawia się następujący komunikat o błędzie:</p>
+<p><img src="images/100000000000017A0000008A0E627BB5.png" width="302" height="110" style="width:7.999cm;height:2.919cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017A0000008A0E627BB5.png" /></p>
+<p>Użytkownik [ADMIN2] nadal nie ma uprawnień do przeglądania tabeli [TA]. W rzeczywistości wydaje się, że uprawnienia użytkownika są ładowane w momencie logowania. [ADMIN2] miałby zatem nadal te same uprawnienia, co na początku sesji, czyli żadne. Sprawdźmy to. Wylogujmy użytkownika [ADMIN2]:</p>
+<ul>
+  <li>przejdź do jego połączenia
+  </li>
+  <li>poprośmy o wylogowanie, klikając prawym przyciskiem myszy na połączeniu i wybierając opcję [Deconnect from database] lub (Shift + Ctrl + D)
+  </li>
+</ul>
+
+<p><img src="images/1000000000000177000000EF979F69FC.png" width="300" height="191" style="width:7.939cm;height:5.061cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000177000000EF979F69FC.png" /></p>
+<p>Jeśli pojawi się okienko z prośbą o podanie [COMMIT], wpisz [COMMIT]. Następnie ponownie zalogujmy użytkownika [ADMIN2], wybierając powyższą opcję [Reconnect]. Po wykonaniu tej czynności wróćmy do edytora SQL (ADMIN2) i ponownie uruchommy żądanie SELECT, które zakończyło się niepowodzeniem:</p>
+<p><img src="images/10000000000000E700000069D967D2BE.png" width="185" height="84" style="width:4.89cm;height:2.221cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000E700000069D967D2BE.png" /></p>
+<p>Otrzymujemy wówczas następujący wynik:</p>
+<p><img src="images/10000000000000E6000000AF1DF2E5CA.png" width="184" height="140" style="width:4.87cm;height:3.701cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000E6000000AF1DF2E5CA.png" /></p>
+<p>Tym razem ADMIN2 może przeglądać tabelę TA dzięki uprawnieniu SELECT, które przyznał mu właściciel ADMIN1. Zazwyczaj jest to jedyne uprawnienie, jakie posiada. Sprawdźmy to. Nadal w edytorze SQL (ADMIN2):</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC0000006D725B9F46.png" width="189" height="87" style="display:inline-block; margin:4px;width:5.001cm;height:2.311cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC0000006D725B9F46.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000017A00000086FF19D22D.png" width="302" height="107" style="display:inline-block; margin:4px;width:7.999cm;height:2.84cm;" class="odt-zoomable" data-zoom-src="images/100000000000017A00000086FF19D22D.png" /></td></tr></table>
+
+<p>Ekran po prawej stronie pokazuje, że ADMIN2 nie posiada uprawnienia DELETE w tabeli TA.</p>
+<p>Wróćmy do edytora SQL (ADMIN1), aby przyznać użytkownikowi ADMIN2 szersze uprawnienia. Kolejno wydajemy dwa następujące polecenia:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001D70000006B98218311.png" width="333" height="76" style="display:inline-block; margin:4px;width:8.804cm;height:1.998cm;" class="odt-zoomable" data-zoom-src="images/10000000000001D70000006B98218311.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB0000006B3C15F66D.png" width="235" height="107" style="display:inline-block; margin:4px;width:6.218cm;height:2.831cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB0000006B3C15F66D.png" /></td></tr></table>
+
+<ul>
+  <li>pierwsze polecenie przyznaje użytkownikowi ADMIN2 wszystkie uprawnienia dostępu do tabeli [TA], a ponadto możliwość przyznawania przez niego samych uprawnień (WITH GRANT OPTION)
+  </li>
+  <li>drugie polecenie zatwierdza poprzednie
+  </li>
+</ul>
+
+<p>Po wykonaniu tej czynności, podobnie jak poprzednio, odświeżmy połączenie użytkownika [ADMIN2] (Rozłącz / Połącz ponownie), a następnie w edytorze SQL (ADMIN2) wpiszmy następujące polecenia:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB0000006DFFEDAC8B.png" width="188" height="87" style="display:inline-block; margin:4px;width:4.971cm;height:2.311cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB0000006DFFEDAC8B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC000000697AB655A5.png" width="189" height="84" style="display:inline-block; margin:4px;width:5.001cm;height:2.221cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC000000697AB655A5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E9000000994A786CC8.png" width="186" height="122" style="display:inline-block; margin:4px;width:4.93cm;height:3.24cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E9000000994A786CC8.png" /></td></tr></table>
+
+<p>ADMIN2 usunęło wszystkie wiersze z tabeli TA. Cofnijmy to usunięcie za pomocą polecenia ROLLBACK:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EF0000006BC3984876.png" width="191" height="85" style="display:inline-block; margin:4px;width:5.061cm;height:2.26cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EF0000006BC3984876.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC000000697AB655A5.png" width="189" height="84" style="display:inline-block; margin:4px;width:5.001cm;height:2.221cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC000000697AB655A5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB000000B610B6EC33.png" width="188" height="146" style="display:inline-block; margin:4px;width:4.971cm;height:3.851cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB000000B610B6EC33.png" /></td></tr></table>
+
+<p>Sprawdźmy, czy ADMIN2 może z kolei nadać uprawnienia do tabeli TA.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001110000006C56EF1671.png" width="218" height="87" style="display:inline-block; margin:4px;width:5.78cm;height:2.29cm;" class="odt-zoomable" data-zoom-src="images/10000000000001110000006C56EF1671.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EA000000686EB7E2EF.png" width="187" height="83" style="display:inline-block; margin:4px;width:4.949cm;height:2.2cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EA000000686EB7E2EF.png" /></td></tr></table>
+
+<p>Teraz nawiążmy połączenie z bazą danych [DBACCES] (Database / Register database) pod nazwą [SELECT1 / select1], jednym z wcześniej utworzonych użytkowników, a następnie kliknijmy dwukrotnie na utworzony w ten sposób link w [Database Explorer]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000133000000D223426DC5.png" width="246" height="168" style="display:inline-block; margin:4px;width:6.5cm;height:4.45cm;" class="odt-zoomable" data-zoom-src="images/1000000000000133000000D223426DC5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000D4000001192235BA8D.png" width="170" height="225" style="display:inline-block; margin:4px;width:4.491cm;height:5.95cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D4000001192235BA8D.png" /></td></tr></table>
+
+<p>Przejdźmy do tego nowego połączenia i otwórzmy nowy edytor SQL (Shift + F12), aby wprowadzić w nim następujące polecenia:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000F100000069043A88B0.png" width="193" height="84" style="display:inline-block; margin:4px;width:5.099cm;height:2.221cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F100000069043A88B0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EF000000B4D9E3CC82.png" width="191" height="144" style="display:inline-block; margin:4px;width:5.061cm;height:3.81cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EF000000B4D9E3CC82.png" /></td></tr></table>
+
+<p>Użytkownik SELECT1 posiada uprawnienie SELECT w tabeli TA. Czy ma możliwość przekazania tego uprawnienia użytkownikowi SELECT2?</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015B000000D4F9E9E162.png" width="277" height="170" style="display:inline-block; margin:4px;width:7.34cm;height:4.491cm;" class="odt-zoomable" data-zoom-src="images/100000000000015B000000D4F9E9E162.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Operacja zakończyła się niepowodzeniem, ponieważ użytkownik SELECT1 nie otrzymał uprawnienia do przekazania uprawnienia SELECT, które otrzymał od użytkownika ADMIN2. Aby to było możliwe,użytkownik ADMIN2 użył klauzuli WITH GRANT OPTION w swoim zleceniu SQL GRANT. Zasady przekazywania są proste:</p>
+<ul>
+  <li>użytkownik może przekazać jedynie te uprawnienia, które otrzymał, i nic więcej
+  </li>
+  <li>może je przekazać tylko wtedy, gdy otrzymał je wraz z uprawnieniem [WITH GRANT OPTION]
+  </li>
+</ul>
+
+<p>Przyznane uprawnienie można cofnąć za pomocą polecenia REVOKE:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>syntaxe
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>REVOKE </b><i>uprawnienie1, uprawnienie2, ...</i>| <b>ALL PRIVILEGES</b></div><div style="margin:0 0 0.5em 0"><b>ON </b><i>table/vue</i></div><div style="margin:0 0 0.5em 0"><b>FROM </b><i>użytkownik1, użytkownik2, ...</i>| <b>PUBLIC</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>action
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">usuwa uprawnienia dostępu <i>privilègei </i>lub wszystkie uprawnienia (<b>ALL PRIVILEGES</b>) na <i>table </i>lub <i>vue </i>dla użytkowników <i>utilisateuri </i>lub dla wszystkich użytkowników ( <b>PUBLIC </b>).</div></td></tr></table>
+
+<p>Spróbujmy. Wróćmy do edytora SQL pliku ADMIN2, aby cofnąć uprawnienie SELECT, które przyznaliśmy użytkownikowi SELECT1:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001540000006EF0F0061B.png" width="272" height="88" style="display:inline-block; margin:4px;width:7.2cm;height:2.33cm;" class="odt-zoomable" data-zoom-src="images/10000000000001540000006EF0F0061B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC0000006E2B2FA137.png" width="188" height="88" style="display:inline-block; margin:4px;width:4.971cm;height:2.33cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC0000006E2B2FA137.png" /></td></tr></table>
+
+<p>Rozłączmy, a następnie ponownie nawiążmy połączenie użytkownika SELECT1. Następnie w edytorze SQL (SELECT1) wyświetlmy zawartość tabeli TA:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EE0000006C5C307E03.png" width="190" height="87" style="display:inline-block; margin:4px;width:5.039cm;height:2.29cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE0000006C5C307E03.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000017B0000008878D48374.png" width="303" height="109" style="display:inline-block; margin:4px;width:8.02cm;height:2.88cm;" class="odt-zoomable" data-zoom-src="images/100000000000017B0000008878D48374.png" /></td></tr></table>
+
+<p>Użytkownik SELECT1 rzeczywiście utracił uprawnienie do odczytu tabeli TA. Należy zauważyć, że to ADMIN2 nadał mu to uprawnienie, a ADMIN2 je cofnął. Jeśli ADMIN1 spróbuje mu je odebrać, nie zostanie zgłoszony żaden błąd, ale można następnie zauważyć, że SELECT1 zachował swoje uprawnienie SELECT.</p>
+<p>Uprawnienie można przyznać wszystkim, stosując następującą składnię: GRANT uprawnienie(a) ON tabela / widok TO <strong>PUBLIC</strong>. Przyznajmy zatem wszystkim uprawnienie SELECT do tabeli TA. W tym celu można użyć ADMIN1 lub ADMIN2. Używamy ADMIN2:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000010B000000695980CEF6.png" width="214" height="84" style="display:inline-block; margin:4px;width:5.65cm;height:2.221cm;" class="odt-zoomable" data-zoom-src="images/100000000000010B000000695980CEF6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E80000006F8F6016BF.png" width="186" height="89" style="display:inline-block; margin:4px;width:4.911cm;height:2.35cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E80000006F8F6016BF.png" /></td></tr></table>
+
+<p>Utwórzmy połączenie z bazą danych przy użyciu użytkownika USER1 / user1:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000012D000000D941A6E79B.png" width="241" height="173" style="display:inline-block; margin:4px;width:6.369cm;height:4.59cm;" class="odt-zoomable" data-zoom-src="images/100000000000012D000000D941A6E79B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000DA00000098652A73B2.png" width="174" height="122" style="display:inline-block; margin:4px;width:4.611cm;height:3.221cm;" class="odt-zoomable" data-zoom-src="images/10000000000000DA00000098652A73B2.png" /></td></tr></table>
+
+<p>Po zalogowaniu się jako DBACCES (USER1) otwórzmy nowy edytor SQL (Shift + F12) i wpiszmy następujące polecenia:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E60000006B00BEEFFE.png" width="184" height="85" style="display:inline-block; margin:4px;width:4.87cm;height:2.26cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E60000006B00BEEFFE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E1000000B78A269E42.png" width="180" height="146" style="display:inline-block; margin:4px;width:4.761cm;height:3.87cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E1000000B78A269E42.png" /></td></tr></table>
+
+<p>Użytkownik USER1 posiada uprawnienie SELECT do tabeli TA.</p>
+<h2 id="73-transakcje">7.3. <span style="color: #4f81bd">Transakcje</span></h2>
+<h3 id="731-poziomy-izolacji">7.3.1. <span style="color: #4f81bd">Poziomy izolacji</span></h3>
+<p>Odchodzimy teraz od kwestii uprawnień dostępu do obiektów bazy danych, aby zająć się problemem współbieżnego dostępu do tych obiektów. Dwóch użytkowników posiadających wystarczające uprawnienia dostępu do obiektu bazy danych, na przykład tabeli, chce z niego korzystać w tym samym czasie. Co się wtedy dzieje?</p>
+<p>Każdy użytkownik pracuje w ramach transakcji. Transakcja to sekwencja poleceń SQL, która jest wykonywana w sposób „atomowy”: </p>
+<ul>
+  <li>albo wszystkie operacje zakończą się powodzeniem
+  </li>
+  <li>albo jedna z nich zakończy się niepowodzeniem, a wtedy wszystkie poprzednie zostaną cofnięte
+  </li>
+</ul>
+
+<p>Ostatecznie operacje w ramach transakcji albo zostały pomyślnie zastosowane, albo żadna z nich nie została zastosowana. Gdy użytkownik sam kontroluje transakcję (co ma miejsce w całym niniejszym dokumencie), zatwierdza ją za pomocą polecenia COMMIT lub anuluje za pomocą polecenia ROLLBACK.</p>
+<p>Każdy użytkownik pracuje w ramach własnej transakcji. Zazwyczaj rozróżnia się cztery poziomy izolacji między różnymi użytkownikami:</p>
+<ul>
+  <li>Uncommitted Read
+  </li>
+  <li>Committed Read
+  </li>
+  <li>Odczyt powtarzalny
+  </li>
+  <li>Serializable
+  </li>
+</ul>
+
+<p><strong>Odczyt niezapisany</strong></p>
+<p>Ten tryb izolacji nazywany jest również „Dirty Read”. Oto przykład tego, co może się wydarzyć w tym trybie:</p>
+<ol>
+  <li>użytkownik U1 rozpoczyna transakcję na tabeli T
+  </li>
+  <li>użytkownik U2 rozpoczyna transakcję na tej samej tabeli T
+  </li>
+  <li>użytkownik U1 modyfikuje wiersze w tabeli T, ale jeszcze ich nie zatwierdza
+  </li>
+  <li>użytkownik U2 „widzi” te zmiany i podejmuje decyzje na podstawie tego, co widzi
+  </li>
+  <li>użytkownik anuluje swoją transakcję za pomocą ROLLBACK
+  </li>
+</ol>
+
+<p>Widać, że w punkcie 4 użytkownik U2 podjął decyzję na podstawie danych, które później okażą się nieprawdziwe.</p>
+<p><strong>Committed Read</strong></p>
+<p>Ten tryb izolacji pozwala uniknąć powyższej pułapki. W tym trybie użytkownik U2 w kroku 4 nie „zobaczy” zmian wprowadzonych przez użytkownika U1 w tabeli T. Zobaczy je dopiero po tym, jak użytkownik U1 zakończy swoją transakcję.</p>
+<p>W tym trybie, zwanym również „Unrepeatable Read”, mogą wystąpić następujące sytuacje:</p>
+<ol>
+  <li>użytkownik U1 rozpoczyna transakcję na tabeli T
+  </li>
+  <li>użytkownik U2 rozpoczyna transakcję na tej samej tabeli T
+  </li>
+  <li>użytkownik U2 tworzy SELECT w celu obliczenia średniej z kolumny C wierszy tabeli T spełniających określony warunek
+  </li>
+  <li>użytkownik U1 modyfikuje (UPDATE) niektóre wartości w kolumnie C tabeli T i zatwierdza je (COMMIT)
+  </li>
+  <li>użytkownik U2 ponownie wykonuje tę samą operację SELECT, co w punkcie 3. Zauważy, że średnia w kolumnie C uległa zmianie z powodu modyfikacji wprowadzonych przez U1.
+  </li>
+</ol>
+
+<p>Teraz użytkownik U2 widzi tylko zmiany „zatwierdzone” przez U1. Jednak pozostając w tej samej transakcji, dwie identyczne operacje (3 i 5) dają różne wyniki. Termin „Unrepeatable Read” (odczyt niepowtarzalny) określa tę sytuację. Jest to kłopotliwa sytuacja dla kogoś, kto chce uzyskać stabilny obraz tabeli T.</p>
+<p><strong>Repeatable Read</strong></p>
+<p>W tym trybie izolacji użytkownik ma gwarancję uzyskania tych samych wyników odczytów z bazy, dopóki pozostaje w tej samej transakcji. Pracuje on na „migawce”, na której nigdy nie są odzwierciedlane zmiany wprowadzone przez inne transakcje, nawet te zatwierdzone. Zmiany te zobaczy dopiero wtedy, gdy sam zakończy swoją transakcję za pomocą polecenia COMMIT lub ROLLBACK.</p>
+<p>Ten tryb izolacji nie jest jednak jeszcze idealny. Po wykonaniu operacji 3 opisanej powyżej wiersze przeglądane przez użytkownika U2 są zablokowane. Podczas operacji 4 użytkownik U1 nie będzie mógł modyfikować (UPDATE) wartości w kolumnie C tych wierszy. Może jednak dodawać wiersze (INSERT). Jeśli niektóre z dodanych wierszy spełniają warunek sprawdzany w kroku 3, operacja 5 da średnią inną niż ta uzyskana w kroku 3 z powodu dodanych wierszy.</p>
+<p>Aby rozwiązać ten nowy problem, należy przejść do izolacji „Serializable”.</p>
+<p><strong>Serializable</strong></p>
+<p>W tym trybie izolacji transakcje są całkowicie odizolowane od siebie. Gwarantuje to, że wynik dwóch transakcji przeprowadzanych jednocześnie będzie taki sam, jak gdyby zostały one wykonane jedna po drugiej. Aby to osiągnąć, podczas operacji 4, w której użytkownik U1 chce dodać wiersze, które zmieniłyby wynik operacji SELECT użytkownika U1, zostanie on zablokowany. Pojawi się komunikat o błędzie informujący, że wstawienie nie jest możliwe. Stanie się to możliwe dopiero po zatwierdzeniu transakcji przez użytkownika U2.</p>
+<p>Cztery poziomy izolacji transakcji SQL nie są dostępne we wszystkich instancjach SGBD. Firebird udostępnia następujące poziomy izolacji:</p>
+<ul>
+  <li><b>snapshot</b>: domyślny tryb izolacji. Odpowiada trybowi „Repeatable Read” określonym w standardzie SQL.
+  </li>
+  <li><b>committed read</b>: odpowiada trybowi <b>„committed </b>read” standardu SQL
+  </li>
+</ul>
+
+<p>Ten poziom izolacji jest ustalany za pomocą polecenia SET TRANSACTION:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>syntaxe
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">SET TRANSACTION</div><div style="margin:0 0 0.5em 0">[READ WRITE | READ ONLY]</div><div style="margin:0 0 0.5em 0">[WAIT|NOWAIT]</div><div style="margin:0 0 0.5em 0">ISOLATION LEVEL [SNAPSHOT | READ COMMITTED]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>fonctionnement
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">podkreślone słowa kluczowe to wartości domyślne</div><div style="margin:0 0 0.5em 0">READ WRITE: transakcja może odczytywać i zapisywać</div><div style="margin:0 0 0.5em 0">READ ONLY: transakcja może tylko odczytywać</div><div style="margin:0 0 0.5em 0">WAIT: w przypadku konfliktu między dwiema transakcjami ta, która nie mogła wykonać swojej operacji, czeka na zatwierdzenie drugiej transakcji. Nie może już wysyłać poleceń SQL.</div><div style="margin:0 0 0.5em 0">NOWAIT: transakcja, która nie mogła wykonać swojej operacji, nie jest blokowana. Otrzymuje komunikat o błędzie i może kontynuować pracę.</div><div style="margin:0 0 0.5em 0">ISOLATION LEVEL [SNAPSHOT | READ COMMITTED]: poziom izolacji</div></td></tr></table>
+
+<p>Spróbujmy. W edytorze SQL (ADMIN1) wpisujemy następujące polecenie SQL:</p>
+<p><img src="images/10000000000001EC000000BDD870A5C8.png" width="393" height="151" style="width:10.41cm;height:4.001cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001EC000000BDD870A5C8.png" /></p>
+<p>Widzimy, że polecenie nie zostało zaakceptowane. Nie wiadomo dlaczego... </p>
+<p>IB-Expert pozwala ustawić tryb izolacji w inny sposób. Kliknijmy prawym przyciskiem myszy na połączenie DBACCES(ADMIN1), aby wybrać opcję [Database Registration Info]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016A0000015D0BF1E0D0.png" width="253" height="244" style="display:inline-block; margin:4px;width:6.699cm;height:6.459cm;" class="odt-zoomable" data-zoom-src="images/100000000000016A0000015D0BF1E0D0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000026F00000176ABC54C0F.png" width="374" height="225" style="display:inline-block; margin:4px;width:9.89cm;height:5.941cm;" class="odt-zoomable" data-zoom-src="images/100000000000026F00000176ABC54C0F.png" /></td></tr></table>
+
+<p>Ekran po prawej stronie pokazuje, że dostępna jest opcja [Transactions]. Pozwoli nam ona ustawić poziom izolacji transakcji. Ustawiamy go tutaj na [snapshot]. To samo robimy w przypadku połączenia DBACCES (ADMIN2).</p>
+<h3 id="732-tryb-snapshot">7.3.2. <span style="color: #4f81bd">Tryb snapshot</span></h3>
+<p>Przyjrzyjmy się poziomowi izolacji <em>snapshot</em>, który jest domyślnym trybem izolacji w Firebirdzie. Gdy użytkownik rozpoczyna transakcję, tworzona jest migawka bazy danych. Użytkownik będzie następnie pracował na tej migawce. W ten sposób każdy użytkownik pracuje na własnej migawce bazy danych. Jeśli wprowadzi do niej zmiany, inni użytkownicy ich nie widzą. Zobaczą je dopiero wtedy, gdy użytkownik, który je wprowadził, zatwierdzi je za pomocą COMMIT.</p>
+<p>Można rozważyć dwa przypadki:</p>
+<ul>
+  <li>jeden użytkownik odczytuje tabelę (select), podczas gdy inny ją modyfikuje (insert, update, delete)
+  </li>
+  <li>obaj użytkownicy chcą jednocześnie modyfikować tabelę
+  </li>
+</ul>
+
+<h4 id="7321-zasada-spojnego-odczytu">7.3.2.1. <span style="color: #4f81bd">Zasada spójnego odczytu</span></h4>
+<p>Załóżmy, że dwóch użytkowników <em>U1</em> i <em>U2</em> pracuje nad tą samą tabelą <em>TAB</em>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>      --------+----------+--------+-------+----------------------
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>              T1a       T2a      T1b     T2b 
+</code></pre></div>
+<p>Transakcja użytkownika <em>U1</em> rozpoczyna się w momencie <em>T1a</em> i kończy się w momencie <em>T1b</em>.</p>
+<p>Transakcja użytkownika <em>U2</em> rozpoczyna się w momencie <em>T2a</em> i kończy się w momencie <em>T2b</em>.</p>
+<p><em>U1</em> przetwarza zdjęcie <em>TAB</em> wykonane w momencie <em>T1a</em>. W okresie między <em>T1a</em> a <em>T1b</em> wprowadza zmiany w <em>TAB</em>. Inni użytkownicy będą mieli dostęp do tych zmian dopiero w momencie <em>T1b</em>, kiedy to <em>U1</em> wykona <em>COMMIT</em>.</p>
+<p><em>U2</em> pracuje nad zdjęciem <em>TAB</em> wykonanym w momencie <em>T2a</em>, a więc to samo zdjęcie, z którego korzystał <em>U1</em> (o ile inni użytkownicy nie zmodyfikowali w międzyczasie oryginału). Nie „widzi” on zmian, jakie użytkownik <em>U1</em> mógł wprowadzić w <em>pliku TAB</em>. Będzie mógł je zobaczyć dopiero w momencie <em>T1b</em>.</p>
+<p>Zilustrujmy to na przykładzie naszej bazy [DBACCES]. Sprawimy, że obaj użytkownicy, [ADMIN1] i [ADMIN2], będą pracować jednocześnie. Przejdźmy do połączenia DBACCES (ADMIN1) i w edytorze SQL użytkownika ADMIN1 wykonajmy następujące czynności:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014C000000669F52CCE0.png" width="232" height="71" style="display:inline-block; margin:4px;width:6.151cm;height:1.891cm;" class="odt-zoomable" data-zoom-src="images/100000000000014C000000669F52CCE0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC0000006A96730CB3.png" width="189" height="85" style="display:inline-block; margin:4px;width:5.001cm;height:2.24cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC0000006A96730CB3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB000000B392414DC8.png" width="188" height="143" style="display:inline-block; margin:4px;width:4.971cm;height:3.791cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB000000B392414DC8.png" /></td></tr></table>
+
+<p>ADMIN1 zmodyfikował wiersz nr 2 w tabeli TA, ale nie zatwierdził jeszcze (COMMIT) swojej operacji. Następnie użytkownik ADMIN2 wykonuje operację SELECT na tabeli TA (przechodzimy do edytora SQL z ADMIN2). Znajdujemy się przed momentem T2a z przykładu.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E90000006EEB11B30B.png" width="186" height="88" style="display:inline-block; margin:4px;width:4.93cm;height:2.33cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E90000006EEB11B30B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E9000000B8DBBAC628.png" width="186" height="147" style="display:inline-block; margin:4px;width:4.93cm;height:3.889cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E9000000B8DBBAC628.png" /></td></tr></table>
+
+<p>Powrót do edytora SQL z pliku ADMIN1, który zatwierdza dodanie:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E80000006CA52AA273.png" width="186" height="87" style="display:inline-block; margin:4px;width:4.911cm;height:2.29cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E80000006CA52AA273.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Powrót do edytora SQL z pliku ADMIN2 w celu ponownego utworzenia pliku SELECT:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E90000006EEB11B30B.png" width="186" height="88" style="display:inline-block; margin:4px;width:4.93cm;height:2.33cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E90000006EEB11B30B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E8000000B64E181B3C.png" width="186" height="146" style="display:inline-block; margin:4px;width:4.93cm;height:3.851cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E8000000B64E181B3C.png" /></td></tr></table>
+
+<p>ADMIN2 widzi zmiany wprowadzone przez ADMIN1. W trybie migawki transakcja nie widzi zmian wprowadzonych przez inne transakcje, dopóki te ostatnie nie zostaną zakończone.</p>
+<h4 id="7322-jednoczesna-modyfikacja-tego-samego-obiektu-bazy-danych-przez-dwie-transakcje">7.3.2.2. <span style="color: #4f81bd">Jednoczesna modyfikacja tego samego obiektu bazy danych przez dwie transakcje</span></h4>
+<p>Weźmy przykład z księgowości: <em>U1</em> i <em>U2</em> pracują nad kontami. <em>U1</em> obciąża <em>konto comptex</em> kwotą S i uznaje <em>konto comptey</em> tą samą kwotą. Dokona tego w kilku etapach: </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>      --------+----------+--------+-------+----------------------
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>              T1a       T1b     T1c      T1d 
+</code></pre></div>
+<p><em>U1</em> rozpoczyna transakcję w momencie T1a, obciąża <em>konto comptex</em> w momencie T1b, uznaje <em>konto comptey</em> w momencie T1c i zatwierdza obie operacje w momencie T1d. Załóżmy ponadto, że <em>U2</em> chce wykonać tę samą czynność, rozpoczyna swoją transakcję w momencie <em>T2a</em> i kończy ją w momencie T2d zgodnie z poniższym schematem:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>      --------+----------+----+----+-------+------+-----+-------+---------
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>              T1a       T1b  T2a   T1c     T2b   T1d   T2c    T2d
+</code></pre></div>
+<p>W momencie <em>T2</em> wykonano migawkę tabeli kont dla <em>U2</em>. Jest ona spójna zgodnie z zasadą <em>snapshot</em>. U2 widzi stan początkowy kont <em>comptex</em> i <em>comptey,</em> ponieważ U1 nie zatwierdziło jeszcze swoich operacji.</p>
+<p>Załóżmy, że <em>comptex</em> ma saldo początkowe w wysokości 1000 € i że każdy z użytkowników U1 oraz U2 chce obciążyć to konto kwotą 100 €. </p>
+<ul>
+  <li>W momencie T1b U1 zmniejsza <i>saldo comptex </i>o 100 €, obniżając je tym samym do 90 €. Operacja ta zostanie zatwierdzona dopiero w momencie T1d.
+  </li>
+  <li>W momencie T2b U2 widzi, że <i>comptex </i>ma 1000 € (zasada spójnego odczytu), zmniejsza jego stan o 100 €, a zatem ustawia go na 90 €.
+  </li>
+  <li>Ostatecznie, w momencie T2d, gdy wszystko zostanie zatwierdzone, saldo konta <i>comptex </i>wyniesie 90 € zamiast oczekiwanych 80 €.
+  </li>
+</ul>
+
+<p>Rozwiązaniem tego problemu jest uniemożliwienie U2 modyfikowania <em>comptex</em>, dopóki U1 nie zakończy swojej transakcji. W ten sposób U2 zostanie zablokowany do momentu T1d. Mechanizm ten zapewnia tryb <em>snapshot</em>.</p>
+<p>Zilustrujmy to na przykładzie bazy DBACCES. ADMIN1 rozpoczyna transakcję w swoim edytorze SQL (ADMIN1):</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E70000006CE91A4566.png" width="163" height="76" style="display:inline-block; margin:4px;width:4.302cm;height:2.011cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E70000006CE91A4566.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000F20000006C08A62D8A.png" width="163" height="73" style="display:inline-block; margin:4px;width:4.3cm;height:1.919cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F20000006C08A62D8A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB0000006800CD4906.png" width="163" height="72" style="display:inline-block; margin:4px;width:4.302cm;height:1.903cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB0000006800CD4906.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EA000000B05234A68B.png" width="163" height="122" style="display:inline-block; margin:4px;width:4.307cm;height:3.239cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EA000000B05234A68B.png" /></td></tr></table>
+
+<p>Zaczęliśmy od utworzenia transakcji COMMIT, aby mieć pewność, że rozpoczynamy nową transakcję. Następnie usunęliśmy wiersz nr 4. Transakcja nie została jeszcze zatwierdzona.</p>
+<p>Z kolei ADMIN2 rozpoczyna transakcję w edytorze SQL (ADMIN2):</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E90000006C61230648.png" width="163" height="75" style="display:inline-block; margin:4px;width:4.304cm;height:1.993cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E90000006C61230648.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000157000000F26D0BA296.png" width="274" height="194" style="display:inline-block; margin:4px;width:7.26cm;height:5.121cm;" class="odt-zoomable" data-zoom-src="images/1000000000000157000000F26D0BA296.png" /></td></tr></table>
+
+<p>Ekran po prawej stronie pokazuje, że ADMIN2 próbował zmodyfikować wiersz nr 4. Otrzymał komunikat, że nie jest to możliwe, ponieważ ktoś inny już go zmodyfikował, ale jeszcze nie zatwierdził tej zmiany.</p>
+<p>Wróćmy do edytora SQL (ADMIN1), aby utworzyć plik COMMIT:</p>
+<p><img src="images/10000000000000EA00000068970DFC77.png" width="234" height="104" style="width:6.191cm;height:2.752cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000EA00000068970DFC77.png" /></p>
+<p>Wróćmy do edytora SQL (ADMIN2), aby ponownie wykonać polecenie UPDATE:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014A000000664351B1ED.png" width="264" height="82" style="display:inline-block; margin:4px;width:6.99cm;height:2.161cm;" class="odt-zoomable" data-zoom-src="images/100000000000014A000000664351B1ED.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000ED0000006EB553DEF2.png" width="190" height="88" style="display:inline-block; margin:4px;width:5.02cm;height:2.33cm;" class="odt-zoomable" data-zoom-src="images/10000000000000ED0000006EB553DEF2.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB000000B32400DCFA.png" width="188" height="143" style="display:inline-block; margin:4px;width:4.971cm;height:3.791cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB000000B32400DCFA.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EE0000006FAFD9E9F9.png" width="190" height="89" style="display:inline-block; margin:4px;width:5.039cm;height:2.35cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE0000006FAFD9E9F9.png" /></td></tr></table>
+
+<p>Operacja UPDATE przebiega pomyślnie, mimo że wiersz nr 4 już nie istnieje, co pokazuje następujące po niej polecenie SELECT. W tym momencie polecenie ADMIN2 wykrywa, że wiersz już nie istnieje.</p>
+<h4 id="7323-tryb-repeatable-read">7.3.2.3. <span style="color: #4f81bd">Tryb Repeatable Read</span></h4>
+<p>Zilustrujmy teraz tryb „Repeatable Read”. Ten poziom izolacji zapewnia tryb „snapshot”. Gwarantuje on, że transakcja zawsze uzyska ten sam wynik podczas odczytu bazy danych.</p>
+<p>Zacznijmy od pracy z edytorem SQL pliku ADMIN2:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E900000067526D557E.png" width="186" height="82" style="display:inline-block; margin:4px;width:4.93cm;height:2.18cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E900000067526D557E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EA0000006DC025DF7D.png" width="187" height="87" style="display:inline-block; margin:4px;width:4.949cm;height:2.311cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EA0000006DC025DF7D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC000000BB05C5D76F.png" width="219" height="174" style="display:inline-block; margin:4px;width:5.805cm;height:4.598cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC000000BB05C5D76F.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014B000000671BAD6022.png" width="232" height="72" style="display:inline-block; margin:4px;width:6.13cm;height:1.91cm;" class="odt-zoomable" data-zoom-src="images/100000000000014B000000671BAD6022.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E80000009668FC9466.png" width="163" height="105" style="display:inline-block; margin:4px;width:4.3cm;height:2.78cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E80000009668FC9466.png" /></td></tr></table>
+
+<p>Przejdźmy teraz do edytora SQL z ADMIN1:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EE00000066E59EAE50.png" width="219" height="94" style="display:inline-block; margin:4px;width:5.805cm;height:2.487cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE00000066E59EAE50.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EA0000006C1936C0FE.png" width="187" height="87" style="display:inline-block; margin:4px;width:4.949cm;height:2.29cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EA0000006C1936C0FE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB000000BB8EB368DF.png" width="188" height="150" style="display:inline-block; margin:4px;width:4.971cm;height:3.96cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB000000BB8EB368DF.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016E0000006C8F3727E0.png" width="219" height="65" style="display:inline-block; margin:4px;width:5.805cm;height:1.709cm;" class="odt-zoomable" data-zoom-src="images/100000000000016E0000006C8F3727E0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000017F0000006A898160FA.png" width="230" height="63" style="display:inline-block; margin:4px;width:6.08cm;height:1.679cm;" class="odt-zoomable" data-zoom-src="images/100000000000017F0000006A898160FA.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EE00000068A72607CC.png" width="143" height="62" style="display:inline-block; margin:4px;width:3.78cm;height:1.649cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE00000068A72607CC.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000ED000000D5184992A2.png" width="190" height="170" style="display:inline-block; margin:4px;width:5.02cm;height:4.51cm;" class="odt-zoomable" data-zoom-src="images/10000000000000ED000000D5184992A2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E90000006B744A75D9.png" width="186" height="85" style="display:inline-block; margin:4px;width:4.93cm;height:2.26cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E90000006B744A75D9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Użytkownik ADMIN1 dodał dwa wiersze i zatwierdził swoją transakcję. Wróćmy teraz do edytora SQL (ADMIN2), aby odtworzyć SELECT SUM:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014A00000063188CC515.png" width="264" height="79" style="display:inline-block; margin:4px;width:6.99cm;height:2.101cm;" class="odt-zoomable" data-zoom-src="images/100000000000014A00000063188CC515.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EE00000096E214CEAF.png" width="190" height="120" style="display:inline-block; margin:4px;width:5.039cm;height:3.18cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE00000096E214CEAF.png" /></td></tr></table>
+
+<p>Widać, że ADMIN2 nie uwzględnia dodanych wierszy z pliku ADMIN1, mimo że zostały one zatwierdzone przez plik COMMIT. SELECT SUM daje ten sam wynik, co przed dodaniem wierszy. Na tym polega zasada powtarzalnego odczytu (Repeatable Read).</p>
+<p>Teraz, nadal w edytorze SQL (ADMIN2), zatwierdźmy transakcję za pomocą COMMIT, a następnie ponownie uruchommy SELECT i SUM:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB0000006FF3AD4208.png" width="188" height="89" style="display:inline-block; margin:4px;width:4.971cm;height:2.35cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB0000006FF3AD4208.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014B00000068F5D7B36D.png" width="265" height="83" style="display:inline-block; margin:4px;width:7.01cm;height:2.2cm;" class="odt-zoomable" data-zoom-src="images/100000000000014B00000068F5D7B36D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB00000093506B2531.png" width="193" height="121" style="display:inline-block; margin:4px;width:5.108cm;height:3.194cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB00000093506B2531.png" /></td></tr></table>
+
+<p>Wiersze dodane przez ADMIN1 są teraz uwzględniane.</p>
+<h3 id="733-tryb-committed-read">7.3.3. <span style="color: #4f81bd">Tryb Committed Read</span></h3>
+<p>Przyjrzyjmy się teraz trybowi „Committed Read”. Ten poziom izolacji jest analogiczny do poziomu <em>snapshot,</em> z wyjątkiem trybu „Repeatable Read”.</p>
+<p>Zaczynamy od zmiany poziomu izolacji transakcji dla obu połączeń. </p>
+<ul>
+  <li>odłączamy obu użytkowników ADMIN1 i ADMIN2
+  </li>
+  <li>zmieniamy poziom izolacji ich transakcji
+  </li>
+</ul>
+
+<p><img src="images/1000000000000281000001816F7FD83A.png" width="513" height="308" style="width:13.57cm;height:8.149cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000281000001816F7FD83A.png" /></p>
+<ul>
+  <li>ponownie logujemy użytkowników ADMIN1 i ADMIN2
+  </li>
+</ul>
+
+<p>Wróćmy teraz do poprzedniego przykładu ilustrującego „Repeatable Read”, aby pokazać, że nie obserwujemy już tego samego zachowania. Zacznijmy od pracy z edytorem SQL z ADMIN2:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E900000067526D557E.png" width="186" height="82" style="display:inline-block; margin:4px;width:4.93cm;height:2.18cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E900000067526D557E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EA0000006DC025DF7D.png" width="187" height="87" style="display:inline-block; margin:4px;width:4.949cm;height:2.311cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EA0000006DC025DF7D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC000000BB05C5D76F.png" width="219" height="174" style="display:inline-block; margin:4px;width:5.805cm;height:4.598cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC000000BB05C5D76F.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014B000000671BAD6022.png" width="232" height="72" style="display:inline-block; margin:4px;width:6.13cm;height:1.91cm;" class="odt-zoomable" data-zoom-src="images/100000000000014B000000671BAD6022.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E80000009668FC9466.png" width="163" height="105" style="display:inline-block; margin:4px;width:4.3cm;height:2.78cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E80000009668FC9466.png" /></td></tr></table>
+
+<p>Przejdźmy teraz do edytora SQL z ADMIN1:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EE00000066E59EAE50.png" width="219" height="94" style="display:inline-block; margin:4px;width:5.805cm;height:2.487cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE00000066E59EAE50.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EA0000006C1936C0FE.png" width="187" height="87" style="display:inline-block; margin:4px;width:4.949cm;height:2.29cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EA0000006C1936C0FE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB000000BB8EB368DF.png" width="188" height="150" style="display:inline-block; margin:4px;width:4.971cm;height:3.96cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB000000BB8EB368DF.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016E0000006C8F3727E0.png" width="219" height="65" style="display:inline-block; margin:4px;width:5.805cm;height:1.709cm;" class="odt-zoomable" data-zoom-src="images/100000000000016E0000006C8F3727E0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000017F0000006A898160FA.png" width="230" height="63" style="display:inline-block; margin:4px;width:6.08cm;height:1.679cm;" class="odt-zoomable" data-zoom-src="images/100000000000017F0000006A898160FA.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EE00000068A72607CC.png" width="143" height="62" style="display:inline-block; margin:4px;width:3.78cm;height:1.649cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE00000068A72607CC.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000ED000000D5184992A2.png" width="190" height="170" style="display:inline-block; margin:4px;width:5.02cm;height:4.51cm;" class="odt-zoomable" data-zoom-src="images/10000000000000ED000000D5184992A2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E90000006B744A75D9.png" width="186" height="85" style="display:inline-block; margin:4px;width:4.93cm;height:2.26cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E90000006B744A75D9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Użytkownik ADMIN1 dodał dwa wiersze i zatwierdził swoją transakcję. Wróćmy teraz do edytora SQL (ADMIN2), aby ponownie odtworzyć SELECT SUM:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014A00000063188CC515.png" width="264" height="79" style="display:inline-block; margin:4px;width:6.99cm;height:2.101cm;" class="odt-zoomable" data-zoom-src="images/100000000000014A00000063188CC515.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC0000009308CA65D3.png" width="189" height="118" style="display:inline-block; margin:4px;width:5.001cm;height:3.11cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC0000009308CA65D3.png" /></td></tr></table>
+
+<p>SELECT SUM nie daje takiego samego wyniku jak przed wprowadzeniem zmian przez ADMIN1. Jest to różnica między trybami <strong>snapshot</strong> a <strong>read committed</strong>.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Ten kurs-samouczek, autorstwa <strong>Serge'a Tahé</strong>, jest udostępniany publicznie na warunkach
+        <em>Creative Commons Uznanie autorstwa – Zakaz wykorzystania komercyjnego –
+        Na tych samych warunkach 3.0 Niezmienione</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
